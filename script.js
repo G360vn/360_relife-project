@@ -6,15 +6,6 @@ $('#menu').onclick=()=>$('nav').classList.toggle('open');
 $$('nav a').forEach(a=>a.onclick=()=>$('nav').classList.remove('open'));
 addEventListener('scroll',()=>{let c='top';$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<160)c=s.id});$$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+c))},{passive:true});
 
-const G=[['g0','Không gian miền quê Việt Nam','Tư liệu lịch sử'],['g1','Cán bộ Hội Liên hiệp Phụ nữ Việt Nam tại Việt Bắc, 1949','Tư liệu lịch sử'],['g10','Lễ giỗ Tổ Hùng Vương tại Hà Nội, 1946','Tư liệu lịch sử'],['g2','Lễ kỷ niệm Độc lập tại Hà Nội, 1946','Tư liệu lịch sử'],['g3','Chủ tịch Hồ Chí Minh với thiếu nhi','Tư liệu lịch sử'],['g4','Cuộc vận động cứu đói tại Hà Nội, 1946','Tư liệu lịch sử'],['g5','Quốc hội Việt Nam Dân chủ Cộng hòa, 1946','Tư liệu lịch sử'],['g6','Sơ tán người dân Hà Nội, 1947','Tư liệu lịch sử']];
-let shown=G,cur=0;
-const drawG=f=>{shown=G.filter(g=>f==='Tất cả'||g[2]===f);$('#gal').innerHTML=shown.map((g,i)=>`<button data-i="${i}"><img src="${IMG[g[0]]}" alt=""><span>${g[1]}</span></button>`).join('')};
-drawG('Tư liệu lịch sử');
-const show=i=>{cur=(i+shown.length)%shown.length;$('#lbImg').src=IMG[shown[cur][0]];$('#lbImg').alt=$('#lbCap').textContent=shown[cur][1]};
-$('#gal').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('#lb').showModal()}};
-$('#prev').onclick=()=>show(cur-1);$('#next').onclick=()=>show(cur+1);$('#close').onclick=()=>$('#lb').close();
-$('#lb').onkeydown=e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)};
-
 const Q=[['Chiến thắng Điện Biên Phủ diễn ra vào năm nào?',['1945','1954','1968','1975'],1],['Lời kêu gọi toàn quốc kháng chiến được phát đi ngày nào?',['2/9/1945','19/12/1946','7/5/1954','30/4/1975'],1],['Hiệp định Genève tạm chia đất nước tại vĩ tuyến nào?',['Vĩ tuyến 13','Vĩ tuyến 16','Vĩ tuyến 17','Vĩ tuyến 20'],2],['Hiệp định Paris được ký năm nào?',['1968','1972','1973','1975'],2],['Chiến dịch giải phóng Sài Gòn mang tên gì?',['Chiến dịch Tây Nguyên','Chiến dịch Hồ Chí Minh','Chiến dịch Biên giới','Chiến dịch Việt Bắc'],1]];
 Q.push(['Đúng hay sai: Chiến dịch Biên giới 1950 giúp ta giành quyền chủ động trên chiến trường chính Bắc Bộ.',['Đúng','Sai'],0],
 ['Đúng hay sai: Hiệp định Paris được ký trước trận “Điện Biên Phủ trên không”.',['Đúng','Sai'],1],
@@ -135,14 +126,12 @@ paint('p');paint('m');
 
 /* ===== HIỆU ỨNG CUỘN ===== */
 const kq=$('#khaiquat');
-const film=$('#film'),track=$('#track'),hero=$('#top'),camp=$('#chiendich');
+const hero=$('#top'),camp=$('#chiendich');
 function layout(){const H=innerHeight;
 [hero,camp].forEach(s=>s.style.top=Math.min(64,H-s.offsetHeight)+'px');
-film.style.height=still?'auto':(Math.max(0,track.scrollWidth-document.documentElement.clientWidth)+H)+'px';scrollFx()}
+scrollFx()}
 function scrollFx(){const H=innerHeight,y=scrollY,max=document.documentElement.scrollHeight-H,p=max>0?Math.min(y/max,1):0;
 $('#yearbar').style.transform=`scaleX(${p})`;
-const r=film.getBoundingClientRect(),span=film.offsetHeight-H,k=span>0?Math.min(Math.max((64-r.top)/(span+64),0),1):0;
-track.style.transform=still?'':`translateX(${-k*Math.max(0,track.scrollWidth-document.documentElement.clientWidth)}px)`;
 $('#yearnow').textContent=Math.round(1946+p*29);
 if(!still&&y<H*1.5){$('.hero>.art').style.translate=`0 ${y*.35}px`;$('.hero>.w').style.translate=`0 ${y*.15}px`}else{$('.hero>.art').style.translate=$('.hero>.w').style.translate=''}
 const fw=$('.frame-wrap'),b=kq.getBoundingClientRect();fw.style.translate=still||innerWidth<700?'':`0 ${Math.max(-30,Math.min(30,(b.top+b.height/2-H/2)*.08))}px`;
